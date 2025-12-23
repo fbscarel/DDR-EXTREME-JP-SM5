@@ -4,8 +4,8 @@ function SpeedMods()
 		LayoutType = "ShowAllInRow",
 		SelectType = "SelectOne",
 		ExportOnChange = true,
-		Choices = {"X1","X1.5","X2","X3","X5","X8","X0.5"},
-		Values = {1,1.5,2,3,5,8,0.5},
+		Choices = {"X0.5","X1","X1.5","X2","X2.25","X2.5","X2.75","X3","X3.25","X3.5","X3.75","X4"},
+		Values = {0.5,1,1.5,2,2.25,2.5,2.75,3,3.25,3.5,3.75,4},
 		LoadSelections = function(s, list, pn)
 			local playeroptions = GAMESTATE:GetPlayerState(pn):GetPlayerOptions("ModsLevel_Preferred")
 			for i, val in ipairs(s.Values) do

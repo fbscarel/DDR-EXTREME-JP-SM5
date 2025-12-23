@@ -43,7 +43,8 @@ for _, pn in pairs(GAMESTATE:GetEnabledPlayers()) do
 		local editdata = string.format( "%9s", string.sub(st:GetAuthorCredit() and st:GetAuthorCredit() or st:GetDescription(), 0, 9) )
 		ste[pn] = { diff=st:GetDifficulty(), ed=editdata }
 	end
-    t[#t+1] = Def.Sprite{
+    -- Difficulty frame hidden for CRT - more vertical space
+    --[[t[#t+1] = Def.Sprite{
         Texture=THEME:GetPathG("StepsDisplayGameplay","frame"),
         InitCommand=function(s)
             s:animate(0):draworder(101):xy(
@@ -61,11 +62,12 @@ for _, pn in pairs(GAMESTATE:GetEnabledPlayers()) do
 				s:setstate( usingreverse and stt+2 or stt )
             end
         end
-	};
+	};]]
 	
-	t[#t+1] = Def.BitmapText{
+	-- Player options text hidden for CRT - more vertical space
+	--[[t[#t+1] = Def.BitmapText{
 		Font="ScreenGameplay player options",
-		OnCommand=function(s) 
+		OnCommand=function(s)
 			s:xy(
 				THEME:GetMetric(Var "LoadingScreen","PlayerOptions".. ToEnumShortString(pn) .."X"),
 				THEME:GetMetric(Var "LoadingScreen","PlayerOptions".. ToEnumShortString(pn) .."Y")
@@ -95,9 +97,10 @@ for _, pn in pairs(GAMESTATE:GetEnabledPlayers()) do
 			:diffuse( pn == PLAYER_1 and color("0.4,0.8,1.0,1") or color("1.0,0.5,0.2,1") )
 			:shadowlength(1):addy(usingreverse and -50 or 78):linear(0.6):addy(usingreverse and 50 or -78)
 		end;
-	};
+	};]]
 
-	local batpos = { [PLAYER_1] = SCREEN_CENTER_X-183, [PLAYER_2] = SCREEN_CENTER_X+183 }
+	-- Score display hidden for CRT - more vertical space
+	--[[local batpos = { [PLAYER_1] = SCREEN_CENTER_X-183, [PLAYER_2] = SCREEN_CENTER_X+183 }
 	t[#t+1] = Def.RollingNumbers{
 		File=THEME:GetPathF("LifeMeterBattery","Percent text"),
 		OnCommand=function(s)
@@ -110,9 +113,10 @@ for _, pn in pairs(GAMESTATE:GetEnabledPlayers()) do
 			local pss = STATSMAN:GetCurStageStats():GetPlayerStageStats(pn)
 			s:targetnumber( pss:GetActualDancePoints() )
 		end,
-	}
+	}]]
 
-	t[#t+1] = Def.BitmapText{
+	-- Edit info hidden for CRT
+	--[[t[#t+1] = Def.BitmapText{
 		Condition=not GAMESTATE:IsCourseMode() and GAMESTATE:GetCurrentSteps(pn):GetDifficulty() == "Difficulty_Edit",
 		Font="MemoryCard Info",
 		OnCommand=function(s)
@@ -125,7 +129,7 @@ for _, pn in pairs(GAMESTATE:GetEnabledPlayers()) do
 				end
 			end
 		end,
-	}
+	}]]
 end
 
 return t

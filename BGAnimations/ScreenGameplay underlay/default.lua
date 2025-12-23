@@ -34,7 +34,8 @@ t[#t+1] = LoadActor("frame")..{
 	InitCommand=function(s) s:xy(SCREEN_CENTER_X,SCREEN_CENTER_Y) end
 };
 
-t[#t+1] = Def.Quad{
+-- Black bar hidden for CRT optimization - more vertical space for arrows
+--[[t[#t+1] = Def.Quad{
 -- Extra lifemeter under, shit breaks because lol reverse.
 	InitCommand=function(s) s:x(SCREEN_CENTER_X):diffuse( color("0,0,0,1") ) end,
 	OnCommand=function(self)
@@ -55,6 +56,9 @@ t[#t+1] = Def.Quad{
 			self:linear(0.8):addy(-58);
 		end;
 	end;
-};
+};]]
+
+-- CRT Optimized UI: Lifebar, Score %, Progress bar on left side
+t[#t+1] = LoadActor("CRT/default.lua")
 
 return t;

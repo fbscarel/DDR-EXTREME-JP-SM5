@@ -12,17 +12,21 @@ local LabelMinZoom = THEME:GetMetric("Combo", "LabelMinZoom");
 local LabelMaxZoom = THEME:GetMetric("Combo", "LabelMaxZoom");
 
 local t = Def.ActorFrame {
-	InitCommand=cmd(vertalign,bottom);
 	LoadFont( "Combo", "numbers" ) .. {
 		Name="Number";
-		OnCommand=THEME:GetMetric("Combo", "NumberOnCommand");
+		OnCommand=function(self)
+			-- Force absolute position: bottom-left, below judgment, centered
+			self:x(-SCREEN_CENTER_X + 90):y(170):horizalign(center):shadowlength(1):zoom(0.7)
+		end;
 	};
-	LoadActor("_label") .. {
+	-- Label removed for cleaner CRT display
+	Def.Actor{
 		Name="Label";
-		OnCommand=THEME:GetMetric("Combo", "LabelOnCommand");
+		InitCommand=function(self) self:visible(false) end;
 	};
-	
+
 	InitCommand = function(self)
+		self:vertalign("bottom");
 		c = self:GetChildren();
 		c.Number:visible(false);
 		c.Label:visible(false);
@@ -45,12 +49,11 @@ local t = Def.ActorFrame {
 		param.LabelZoom = clamp( param.LabelZoom, LabelMinZoom, LabelMaxZoom );
 
 		c.Number:visible(true);
-		c.Label:visible(true);
+		-- Label hidden for CRT
 		c.Number:settext( string.format("%i", iCombo) );
 
 		-- Pulse
 		Pulse( c.Number, param );
-		PulseLabel( c.Label, param );
 	end;
 };
 
